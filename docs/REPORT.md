@@ -39,15 +39,18 @@ UUID keys avoid a sequential-ID hotspot. Seats are keyed by (event_id, seat_no),
 - SELECT ... FOR UPDATE makes writers queue on a seat.
 - The pool discards dead connections; HAProxy removes unready nodes and closes their sessions.
 
-## 5. Results (paste real output)
+## 5. Results
 | Test | Expected | Observed |
 |---|---|---|
-| Forced retry | n=2, at least one 40001 | [ ] |
-| 110 requests, 20 seats | 20 bookings, 0 duplicates | [ ] |
-| Node stopped mid-traffic | 0 lost, 0 failed | [ ] |
-| Node utilization | traffic on all 3 nodes | [ ] |
+| Forced retry | n=2, at least one 40001 | n=2, one 40001 retry |
+| 110 requests, 20 seats | 20 bookings, 0 duplicates | 20 bookings, 0 duplicates, 8 retries, 8 idempotent hits |
+| Node stopped mid-traffic | 0 lost, 0 failed | 250 acknowledged, 0 lost, 0 failed, 0 duplicate seats |
+| Node killed mid-traffic | 0 lost, 0 failed | 2,786 acknowledged, 0 lost, 0 failed, 0 duplicate seats |
+| Node utilization | traffic on all 3 nodes | node 1: 1,062, node 2: 1,114, node 3: 610 |
 
-[Screenshots: SQL queries per node, HAProxy stats with roach2 down and recovered, retry logs]
+The utilization figures come from the node-kill run. While `roach2` was down, the remaining two nodes still formed a Raft majority, so bookings could continue.
+
+Screenshots to be added.
 
 ## 6. Limitations
 No authentication or TLS; one API process and one HAProxy (both single points of failure).
