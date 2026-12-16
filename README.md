@@ -12,7 +12,7 @@
 
 PowerShell: use `Get-Content db/schema.sql | docker compose exec -T roach1 ./cockroach sql --insecure`.
 
-API docs: http://localhost:8000/docs, DB Console: http://localhost:8081, HAProxy: http://localhost:8404
+API docs: http://localhost:8000/docs, DB Console: http://localhost:8080, HAProxy: http://localhost:8404
 
 ## Tests (second terminal)
     python tests/force_retry.py
