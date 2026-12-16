@@ -1,2 +1,4 @@
 psycopg[binary,pool]
 requests
+fastapi
+uvicorn

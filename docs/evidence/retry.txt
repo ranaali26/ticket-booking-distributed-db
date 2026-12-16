@@ -1,0 +1,2 @@
+2026-12-16 17:33:38,416 [Thread-1 (worker)] retry 1/15 request=force-retry sqlstate=40001 SerializationFailure sleep=0.096s
+n=2 (expected 2), stats={'serialization_retries': 1}

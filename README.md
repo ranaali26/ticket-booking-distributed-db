@@ -1,12 +1,25 @@
-# Distributed Database Project Template
+# Distributed Ticket Booking (CockroachDB v23.1)
 
-This is a template meant to help students to tackle the distributed database course final project
+3 CockroachDB nodes, HAProxy, and a FastAPI app using psycopg 3.
 
-## Docker compose
-- Start the cluster using `docker compose up -d`
-- Stop the cluster using `docker compose down`
-- Fully reset the cluster using `docker compose down -v` this will delete all data
+## Start
+    docker compose up -d
+    docker compose exec -T roach1 ./cockroach sql --insecure < db/schema.sql
+    docker compose exec -T roach1 ./cockroach sql --insecure < db/seed.sql
+    docker compose exec -T roach1 ./cockroach sql --insecure < db/split.sql
+    pip install -r app/requirements.txt
+    uvicorn api:app --app-dir app
 
-## Default Ports / URLs Set
-- Default SQL connection string `postgresql://root@localhost:26257/defaultdb?sslmode=disable`
-- HAProxy stats page `localhost:8404`
+PowerShell: use `Get-Content db/schema.sql | docker compose exec -T roach1 ./cockroach sql --insecure`.
+
+API docs: http://localhost:8000/docs, DB Console: http://localhost:8081, HAProxy: http://localhost:8404
+
+## Tests (second terminal)
+    python tests/force_retry.py
+    python tests/stress_concurrency.py
+    python tests/chaos_failover.py 90 3
+
+During the chaos test run `docker compose stop roach2`, wait 30s, then `docker compose start roach2`.
+For the load screenshots: `python tests/chaos_failover.py 120 30`.
+
+`--insecure` is for local coursework only.
