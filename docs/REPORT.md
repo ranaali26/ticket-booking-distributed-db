@@ -1,6 +1,11 @@
 # Distributed Ticket Booking System
 Distributed Database Systems, Fall 2026. Dr. Hatem. TAs: Eng Zeina Sherif, Aly Sewelam.
-Team: [names and IDs]
+**Team:**
+- Rana Mohamed Hassan (23012097)
+- Kerillos Fayez Shafiq Khalil (23012103)
+- Mahmoud Ahmed Mahmoud (23011508)
+- Abdullah Ahmed Nabil (23011353)
+- Omar Kamal Mohamed (23011381)
 
 ## 1. Architecture
 Client → FastAPI (psycopg 3 pool) → HAProxy (round-robin, readiness checks) → roach1, roach2, roach3.
